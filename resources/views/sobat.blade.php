@@ -143,6 +143,34 @@
             display: inline-block;
         }
 
+        .team-card-link {
+            display: block;
+            height: 100%;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .info-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+            background: #ffffff;
+        }
+
+        .team-card-link:hover .info-card {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(11, 45, 72, 0.1);
+            border-color: var(--sobat-navy);
+        }
+
+        .info-card img {
+            transition: transform 0.3s ease;
+        }
+
+        .team-card-link:hover .info-card img {
+            transform: scale(1.06);
+        }
+
         .cta-section {
             background: linear-gradient(135deg, #0b2d48 0%, #13466e 100%);
             color: #ffffff;
@@ -172,10 +200,13 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto me-lg-3 fw-medium gap-lg-3">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" href="#kriteria-saw">Kriteria</a>
+                        <a class="nav-link text-dark" href="#kriteria">Kriteria</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" href="#fitur">Fitur</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" href="#tentang-kami">Tentang Kami</a>
                     </li>
                 </ul>
             
@@ -240,7 +271,7 @@
                             <span class="dot bg-danger"></span>
                             <span class="dot bg-warning"></span>
                             <span class="dot bg-success"></span>
-                            <small class="text-muted ms-2 font-monospace">sobat.id</small>
+                            <small class="text-muted ms-2 font-monospace">sobatapotek.my.id</small>
                         </div>
                         <div class="p-4 bg-white">
                             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -338,7 +369,7 @@
     </section>
 
     <!-- 3. KRITERIA PENILAIAN SAW -->
-    <section id="kriteria-saw" class="py-5 my-4">
+    <section id="kriteria" class="py-5 my-4">
         <div class="container">
             <div class="text-center mx-auto mb-5" style="max-width: 680px;">
                 <span class="text-navy fw-bold text-uppercase small">Kriteria Penilaian</span>
@@ -427,6 +458,80 @@
                         <h5 class="fw-bold text-navy">Multi-Tenant & Manajemen Role</h5>
                         <p class="text-muted small mb-0">Mendukung pemantauan mandiri oleh masing-masing apotek dengan pembagian akses terstruktur untuk SuperAdmin, Owner, dan Admin.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. INFORMASI TIM -->
+    <section id="tentang-kami" class="py-5" style="background-color: var(--sobat-bg-light);">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 720px;">
+                <span class="text-navy fw-bold text-uppercase small">Tentang Kami</span>
+                <h2 class="fw-bold mt-1 text-navy">Tim di Balik SOBAT</h2>
+                <p class="text-muted small mb-0">
+                    Susunan peran tim dalam perancangan, pengelolaan data, dan pengembangan sistem SOBAT.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <a href="https://www.instagram.com/adryn_w/" target="_blank" rel="noopener noreferrer" class="team-card-link text-decoration-none">
+                        <div class="info-card p-4 h-100 shadow-sm text-center">
+                            <img
+                                src="{{ asset('Img/willy.png') }}"
+                                alt="Foto Pengembang - Willy Andryan"
+                                class="rounded-circle border border-2 mx-auto mb-3 d-block"
+                                style="width: 92px; height: 92px; object-fit: cover; border-color: #0b2d48 !important;"
+                                
+                            >
+                            <span class="badge bg-primary-subtle text-navy border border-primary-subtle rounded-pill mb-2">Pengembang</span>
+                            <h5 class="fw-bold text-navy mb-2">Willy Andryan</h5>
+                            <p class="text-muted small mb-0">
+                                Merancang arsitektur aplikasi, antarmuka pengguna, logika perhitungan metode SAW &amp; FEFO, serta pengembangan sistem web.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Anggota 2: Pencari Data -->
+                <div class="col-md-4">
+                    <a href="https://www.instagram.com/danu_pangestuu/" target="_blank" rel="noopener noreferrer" class="team-card-link text-decoration-none">
+                        <div class="info-card p-4 h-100 shadow-sm text-center">
+                            <img
+                                src="{{ asset('Img/danu.png') }}"
+                                alt="Foto Pencari Data - Danu Pangestu"
+                                class="rounded-circle border border-2 mx-auto mb-3 d-block"
+                                style="width: 92px; height: 92px; object-fit: cover; border-color: #149c96 !important;"
+                                
+                            >
+                            <span class="badge bg-success-subtle text-success border border-success-subtle rounded-pill mb-2">Pencari Data</span>
+                            <h5 class="fw-bold text-navy mb-2">Danu Pangestu</h5>
+                            <p class="text-muted small mb-0">
+                                Mengumpulkan dan memvalidasi data transaksi apotek, data stok &amp; batch obat, serta menyusun rekap kriteria penilaian.
+                            </p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Anggota 3: Anggota Tim -->
+                <div class="col-md-4">
+                    <a href="https://www.instagram.com/arnandasr/" target="_blank" rel="noopener noreferrer" class="team-card-link text-decoration-none">
+                        <div class="info-card p-4 h-100 shadow-sm text-center">
+                            <img
+                                src="{{ asset('Img/arnan.png') }}"
+                                alt="Foto Dokumentasi & Penguji Sistem - Arnanda Surya Mukti"
+                                class="rounded-circle border border-2 mx-auto mb-3 d-block"
+                                style="width: 92px; height: 92px; object-fit: cover; border-color: #0b2d48 !important;"
+                               
+                            >
+                            <span class="badge bg-info-subtle text-dark border border-info-subtle rounded-pill mb-2">Dokumentasi &amp; Penguji Sistem</span>
+                            <h5 class="fw-bold text-navy mb-2">Arnanda Surya Mukti</h5>
+                            <p class="text-muted small mb-0">
+                                Mendukung dokumentasi sistem, pengujian alur operasional apotek, pembuatan laporan, serta penyelarasan kebutuhan pengguna.
+                            </p>
+                        </div>
+                    </a>
                 </div>
             </div>
         </div>

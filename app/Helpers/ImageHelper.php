@@ -11,7 +11,14 @@ class ImageHelper
         $witdh = null,
         $height = null
     ) {
-        $destinationPath=public_path($directory);
+        // Simpan langsung ke storage/app/public/
+        $destinationPath = storage_path('app/public/' . trim($directory, '/'));
+
+        // Buat folder jika belum tersedia
+        if (!is_dir($destinationPath)) {
+            mkdir($destinationPath, 0755, true);
+        }
+        // $destinationPath=public_path($directory); LAMA
         $extension=strtolower($file->getClientOriginalExtension());
         $image=null;
         // Tentukan metode pembuatan gambar berdasarkan ekstensi file

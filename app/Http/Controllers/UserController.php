@@ -62,7 +62,8 @@ class UserController extends Controller
             $file = $request->file('foto');
             $extension=$file->getClientOriginalExtension();
             $originalFileName=date('YmdHis') . '_' . uniqid() . '.' . $extension;
-            $directory='storage/img-user/';
+            // $directory='storage/img-user/'; LAMA
+            $directory = 'img-user';
 
             ImageHelper::uploadAndResize($file, $directory, $originalFileName, 400, 500);
 
@@ -142,7 +143,8 @@ class UserController extends Controller
         if($request->file('foto')){
             // Hapus gambar lama
             if($user->foto){
-                $oldImagePath=public_path('storage/img-user/') . $user->foto;
+                // $oldImagePath=public_path('storage/img-user/') . $user->foto; LAMA
+                $oldImagePath = storage_path('app/public/img-user/' . $user->foto);
                 if(file_exists($oldImagePath)){
                     unlink($oldImagePath);
                 }
@@ -150,7 +152,8 @@ class UserController extends Controller
             $file = $request->file('foto');
             $extension=$file->getClientOriginalExtension();
             $originalFileName=date('YmdHis') . '_' . uniqid() . '.' . $extension;
-            $directory='storage/img-user/';
+            // $directory='storage/img-user/'; LAMA
+            $directory = 'img-user';
 
             ImageHelper::uploadAndResize($file, $directory, $originalFileName, 400, 400);
 
@@ -175,7 +178,8 @@ class UserController extends Controller
             );
         }
         if($user->foto){
-            $oldImagePath=public_path('storage/img-user/') . $user->foto;
+            // $oldImagePath=public_path('storage/img-user/') . $user->foto; LAMA
+            $oldImagePath = storage_path('app/public/img-user/' . $user->foto);
             if(file_exists($oldImagePath)){
                 unlink($oldImagePath);
             }
