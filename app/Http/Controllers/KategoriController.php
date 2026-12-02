@@ -13,7 +13,7 @@ class KategoriController extends Controller
     public function index()
     {
         $kategori = Kategori::orderBy('created_at', 'asc')->withCount('obat')->latest()->get();
-        return view('Backend.layout.v_data.kategori', [
+        return view('backend.layout.v_data.kategori', [
             'judul' => 'Category',
             'subjudul'=>'Daftar Kategori',
             'index' => $kategori
