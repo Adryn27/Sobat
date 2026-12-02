@@ -569,7 +569,7 @@
     </script>
 
     {{-- Plugin --}}
-    <script src="{{ asset('plugin/sweetalert2.all.min.js')}}"></script>
+    <script src="{{ asset('Plugin/sweetalert2.all.min.js')}}"></script>
 
     @if (session('success'))
       <script>
