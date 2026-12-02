@@ -28,7 +28,7 @@ class ResetPassword extends Mailable
     public function build()
     {
         return $this
-            ->subject('Permintaan Atur Ulang Kata Sandi - Sapphire Farma')
+            ->subject('Permintaan Atur Ulang Kata Sandi - Sobat Apotek')
             ->view('backend.mail.resetpw'); 
     }
     /**

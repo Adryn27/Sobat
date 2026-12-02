@@ -27,7 +27,7 @@ class VerifyEmailMail extends Mailable
     public function build()
     {
         return $this
-            ->subject('Verifikasi Akun Sapphire Farma')
+            ->subject('Verifikasi Akun Sobat Apotek')
             ->view('backend.mail.verify');
     }
 
