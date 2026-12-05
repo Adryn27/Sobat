@@ -38,6 +38,7 @@
                     <i class="bi bi-box-arrow-down me-1"></i> Export
                 </button>
             </div>
+            
             <div class="row align-items-center mb-3">
                 <div class="col-md-6">
                     <form action="{{ route('backend.cashier.history') }}" method="GET" class="d-flex align-items-center">
@@ -52,6 +53,25 @@
                     </form>
                 </div>
             </div>
+
+            {{-- PERUBAHAN --}}
+            @if(session('total_dilewati') > 0)
+                <div class="alert alert-warning alert-dismissible fade show shadow-sm" role="alert">
+                    <div class="d-flex align-items-center mb-1">
+                        <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                        <strong>{{ session('total_dilewati') }} Invoice Dilewati</strong>
+                    </div>
+                    <p class="small mb-2">
+                        Beberapa data tidak diproses karena stok tidak mencukupi, SKU belum terdaftar, atau format tidak sesuai.
+                    </p>
+                    <ul class="mb-0 small ps-3" style="max-height: 150px; overflow-y: auto;">
+                        @foreach(session('import_dilewati', []) as $pesan)
+                            <li>{!! $pesan !!}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            @endif
 
             <div class="table-responsive">
               <table id="table" class="table table-bordered table-hover text-center align-middle m-0">

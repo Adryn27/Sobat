@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('harga_offline', 10, 2);
             $table->decimal('harga_online', 10, 2);
             $table->integer('stok')->default(0); 
-            $table->integer('stok_maksimal')->default(100);
+            $table->integer('stok_maksimal')->default(1);
             $table->decimal('nilai_saw', 5, 4)->default(0.0000); 
             $table->foreignId('kategori_id')->constrained('kategori')->onDelete('cascade');
             // $table->foreignId('pemasok_id')->constrained('pemasok')->onDelete('cascade');

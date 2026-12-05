@@ -170,7 +170,7 @@
                             </div> --}}
                             <div class="form-group mb-2">
                                 <label class="fw-bold">Kapasitas Stok Maksimal <span class="text-danger">*</span></label>
-                                <input type="number" name="stok_maksimal" class="form-control @error('stok_maksimal') is-invalid @enderror" value="{{ old('stok_maksimal', 100) }}" required>
+                                <input type="number" name="stok_maksimal" class="form-control @error('stok_maksimal') is-invalid @enderror" value="{{ old('stok_maksimal', 1) }}" required>
                                 @error('stok_maksimal')
                                     <div class="text-danger small mt-1">{{ $message }}</div>
                                 @enderror

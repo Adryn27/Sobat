@@ -215,6 +215,13 @@ class KasirController extends Controller
     
             $baru = session('import_baru', 0);
             $update = session('import_update', 0);
+            // Perubahan
+            $totalDilewati = session('total_dilewati', 0);
+            $listDilewati  = session('import_dilewati', []);
+
+            $redirect = redirect()->back()
+                ->with('total_dilewati', $totalDilewati)
+                ->with('import_dilewati', $listDilewati);
     
             if ($baru > 0 && $update == 0) {
                 return redirect()->back()->with('success', "Berhasil meng-import {$baru} data transaksi online baru!");
@@ -222,6 +229,10 @@ class KasirController extends Controller
             
             if ($baru > 0 && $update > 0) {
                 return redirect()->back()->with('success', "Berhasil menambahkan {$baru} transaksi baru dan menyinkronkan {$update} data lama.");
+            }
+            // PERUBAHAN
+            if ($totalDilewati > 0) {
+                return $redirect->with('error', "Tidak ada transaksi baru yang disimpan. Sebanyak {$totalDilewati} invoice dilewati (periksa detail di bawah).");
             }
     
             return redirect()->back()->with('error', "Tidak ada data baru. Sistem telah memverifikasi {$update} transaksi di database sudah sinkron.");
