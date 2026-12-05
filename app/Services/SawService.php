@@ -18,16 +18,16 @@ class SawService
         $startDate = now()->subDays($days);
 
         // 1. Rekap C1 (Volume) & C2 (Frekuensi) langsung di database agar ringan untuk data transaksi besar
-        $penjualanStats = DB::table('detail_penjualans')
-            ->join('penjualans', 'detail_penjualans.penjualan_id', '=', 'penjualans.id')
-            ->where('penjualans.tenant_id', $user->tenant_id)
-            ->where('penjualans.created_at', '>=', $startDate)
+        $penjualanStats = DB::table('detail_penjualan')
+            ->join('penjualan', 'detail_penjualan.penjualan_id', '=', 'penjualan.id')
+            ->where('penjualan.tenant_id', $user->tenant_id)
+            ->where('penjualan.created_at', '>=', $startDate)
             ->select(
-                'detail_penjualans.obat_id',
-                DB::raw('SUM(detail_penjualans.jumlah) as total_volume'),
-                DB::raw('COUNT(detail_penjualans.id) as total_frekuensi')
+                'detail_penjualan.obat_id',
+                DB::raw('SUM(detail_penjualan.jumlah) as total_volume'),
+                DB::raw('COUNT(detail_penjualan.id) as total_frekuensi')
             )
-            ->groupBy('detail_penjualans.obat_id')
+            ->groupBy('detail_penjualan.obat_id')
             ->get()
             ->keyBy('obat_id');
 
