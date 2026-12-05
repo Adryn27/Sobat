@@ -159,8 +159,11 @@
                             <small class="text-muted">{{ $row->kode_obat }}</small>
                         </td>
 
-                        <td>{{ $row->detailPenjualan->sum('jumlah') }}</td>
-                        <td>{{ $row->detailPenjualan->count() }}</td>
+                        {{-- PERUBAHAN --}}
+                        <td>{{ $row->total_volume ?? 0 }}</td>
+                        <td>{{ $row->total_frekuensi ?? 0 }}</td>
+                        {{-- <td>{{ $row->detailPenjualan->sum('jumlah') }}</td>
+                        <td>{{ $row->detailPenjualan->count() }}</td> --}}
                         <td>{{ $row->stok }} / {{ $row->stok_maksimal }}</td>
                         {{-- <td>
                             @php

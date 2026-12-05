@@ -27,16 +27,31 @@ class SawController extends Controller
 
         $startDate = now()->subDays($days);
 
-        $index = Obat::where('tenant_id', $user->tenant_id)->with([
-            'detailPenjualan' => function ($q) use ($startDate) {
+        // PERUBAHAN
+        $index = Obat::where('tenant_id', $user->tenant_id)
+            ->withSum(['detailPenjualan as total_volume' => function ($q) use ($startDate) {
                 $q->whereHas('penjualan', function ($query) use ($startDate) {
                     $query->where('created_at', '>=', $startDate);
                 });
-            }
-        ])
-        ->orderByDesc('nilai_saw')
-        ->take(10)
-        ->get();
+            }], 'jumlah')
+            ->withCount(['detailPenjualan as total_frekuensi' => function ($q) use ($startDate) {
+                $q->whereHas('penjualan', function ($query) use ($startDate) {
+                    $query->where('created_at', '>=', $startDate);
+                });
+            }])
+            ->orderByDesc('nilai_saw')
+            ->take(10)
+            ->get();
+        // $index = Obat::where('tenant_id', $user->tenant_id)->with([
+        //     'detailPenjualan' => function ($q) use ($startDate) {
+        //         $q->whereHas('penjualan', function ($query) use ($startDate) {
+        //             $query->where('created_at', '>=', $startDate);
+        //         });
+        //     }
+        // ])
+        // ->orderByDesc('nilai_saw')
+        // ->take(10)
+        // ->get();
         $kriteria = Kriteria::where('tenant_id', $user->tenant_id)->first();
 
         return view('backend.layout.v_analisis.index', [
