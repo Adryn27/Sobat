@@ -85,7 +85,10 @@ class PenjualanImport implements ToCollection, WithHeadingRow
                 }
 
                 $grandTotalExcel = $items->sum(function ($item) {
-                    return $item['grand_total'] ?? $item['grandtotal'] ?? $item['bayar'] ?? $item['jumlah_bayar'] ?? 0;
+                    $value = $item['grand_total'] ?? $item['grandtotal'] ?? $item['bayar'] ?? $item['jumlah_bayar'] ?? 0;
+                    $value = preg_replace('/[^0-9\-]/', '', (string) $value);
+
+                    return (int) ($value ?: 0);
                 });
 
                 if ($grandTotalExcel <= 0) {
