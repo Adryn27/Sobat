@@ -26,13 +26,11 @@ class AppServiceProvider extends ServiceProvider
             // 1. Stok Kritis (50% dari stok maksimal)
             $stokKritis = Obat::whereRaw('stok <= (stok_maksimal * 0.50)')
                 ->orderBy('stok')
-                ->take(5)
                 ->get();
 
             // 2. Prioritas Tinggi (SAW >= 0.75)
             $prioritasTinggi = Obat::where('nilai_saw', '>=', 0.75)
                 ->orderByDesc('nilai_saw')
-                ->take(5)
                 ->get();
             
             $batchExpired = BatchObat::with('obat')

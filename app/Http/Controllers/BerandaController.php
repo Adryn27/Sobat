@@ -56,7 +56,6 @@ class BerandaController extends Controller
         // 4. ALERT STOK
         $alertStok = Obat::whereRaw('stok <= (stok_maksimal * 0.50)')
             ->orderBy('stok')
-            ->take(10)
             ->get(['nama_obat', 'stok']);
 
         // 5. TREN PENJUALAN
@@ -96,7 +95,7 @@ class BerandaController extends Controller
                 'label' => $label,
                 'color' => $color
             ];
-        })->sortByDesc('c4')->take(10);
+        })->sortByDesc('c4')->take(5);
 
         return response()->json([
             'total_obat'    => $totalObat,

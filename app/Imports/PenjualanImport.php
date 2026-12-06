@@ -262,7 +262,7 @@ class PenjualanImport implements ToCollection, WithHeadingRow
 
         $invoiceBaru = 0;
         $invoiceDiupdate = 0;
-        $invoiceDilewati = []; // Menyimpan daftar invoice yang dilewati beserta alasannya
+        $invoiceDilewati = []; 
 
         foreach ($groupedRows as $noInvoice => $items) {
 
@@ -271,7 +271,6 @@ class PenjualanImport implements ToCollection, WithHeadingRow
             }
 
             try {
-                // Transaksi per-invoice agar jika 1 invoice gagal, invoice lain tetap tersimpan
                 DB::transaction(function () use ($noInvoice, $items, &$invoiceBaru) {
 
                     $firstItem = $items->first();
@@ -281,18 +280,23 @@ class PenjualanImport implements ToCollection, WithHeadingRow
                         throw new \Exception("Kolom tanggal transaksi kosong.");
                     }
 
-                    $tanggalTransaksi = now()->format('Y-m-d H:i:s');
-                    if (is_numeric($rawDate)) {
-                        $tanggalTransaksi = \Carbon\Carbon::instance(
-                            \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($rawDate)
-                        )->format('Y-m-d H:i:s');
-                    } else {
-                        $timestamp = strtotime($rawDate);
-                        if (!$timestamp) {
-                            throw new \Exception("Format tanggal transaksi '{$rawDate}' tidak valid.");
-                        }
-                        $tanggalTransaksi = date('Y-m-d H:i:s', $timestamp);
+                    $tanggalTransaksi = $this->parseTanggalTransaksi($rawDate);
+
+                    if (!$tanggalTransaksi) {
+                        throw new \Exception("Format tanggal transaksi '{$rawDate}' tidak valid.");
                     }
+                    // $tanggalTransaksi = now()->format('Y-m-d H:i:s');
+                    // if (is_numeric($rawDate)) {
+                    //     $tanggalTransaksi = \Carbon\Carbon::instance(
+                    //         \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject($rawDate)
+                    //     )->format('Y-m-d H:i:s');
+                    // } else {
+                    //     $timestamp = strtotime($rawDate);
+                    //     if (!$timestamp) {
+                    //         throw new \Exception("Format tanggal transaksi '{$rawDate}' tidak valid.");
+                    //     }
+                    //     $tanggalTransaksi = date('Y-m-d H:i:s', $timestamp);
+                    // }
 
                     $totalHargaTransaksi = 0;
                     foreach ($items as $item) {
@@ -301,16 +305,34 @@ class PenjualanImport implements ToCollection, WithHeadingRow
                         $totalHargaTransaksi += ($hargaJual * $jumlah);
                     }
 
-                    $grandTotalExcel = $items->sum(function ($item) {
-                        $value = $item['grand_total'] ?? $item['grandtotal'] ?? $item['bayar'] ?? $item['jumlah_bayar'] ?? 0;
-                        $value = preg_replace('/[^0-9\-]/', '', (string) $value);
+                    $rawBayar = $firstItem['grand_total'] ?? $firstItem['grandtotal'] ?? $firstItem['bayar'] ?? $firstItem['jumlah_bayar'] ?? null;
 
-                        return (int) ($value ?: 0);
-                    });
+                    if ($rawBayar !== null && $rawBayar !== '') {
+                        if (is_numeric($rawBayar)) {
+                            $grandTotalExcel = (int) round((float) $rawBayar);
+                        } else {
+                            $clean = preg_replace('/[^0-9.,\-]/', '', (string) $rawBayar);
+                            $clean = preg_replace('/[.,]\d{1,2}$/', '', $clean);
+                            $clean = str_replace(['.', ','], '', $clean);
+                            $grandTotalExcel = (int) ($clean ?: 0);
+                        }
+                    } else {
+                        $grandTotalExcel = 0;
+                    }
 
-                    if ($grandTotalExcel <= 0) {
+                    if ($grandTotalExcel <= 0 || $grandTotalExcel < $totalHargaTransaksi) {
                         $grandTotalExcel = $totalHargaTransaksi;
                     }
+                    // $grandTotalExcel = $items->sum(function ($item) {
+                    //     $value = $item['grand_total'] ?? $item['grandtotal'] ?? $item['bayar'] ?? $item['jumlah_bayar'] ?? 0;
+                    //     $value = preg_replace('/[^0-9\-]/', '', (string) $value);
+
+                    //     return (int) ($value ?: 0);
+                    // });
+
+                    // if ($grandTotalExcel <= 0) {
+                    //     $grandTotalExcel = $totalHargaTransaksi;
+                    // }
 
                     $penjualan = Penjualan::where('no_invoice', $noInvoice)
                         ->where('tenant_id', Auth::user()->tenant_id)
@@ -415,11 +437,9 @@ class PenjualanImport implements ToCollection, WithHeadingRow
                         $obat->decrement('stok', $jumlah);
                     }
 
-                    // Tambah counter sukses hanya jika seluruh item dalam invoice berhasil diproses
                     $invoiceBaru++;
                 });
             } catch (\Throwable $e) {
-                // Jika gagal, otomatis rollback invoice ini saja dan catat alasannya
                 $invoiceDilewati[] = "Invoice <strong>{$noInvoice}</strong>: " . $e->getMessage();
                 continue;
             }
@@ -437,5 +457,55 @@ class PenjualanImport implements ToCollection, WithHeadingRow
         return [
             'delimiter' => ",",
         ];
+    }
+
+    private function parseTanggalTransaksi($rawDate): ?string
+    {
+        if ($rawDate === null || trim((string) $rawDate) === '') {
+            return null;
+        }
+
+        if (is_numeric($rawDate)) {
+            try {
+                return \Carbon\Carbon::instance(
+                    \PhpOffice\PhpSpreadsheet\Shared\Date::excelToDateTimeObject((float) $rawDate)
+                )->format('Y-m-d H:i:s');
+            } catch (\Throwable $e) {
+                return null;
+            }
+        }
+
+        $str = trim((string) $rawDate);
+
+        $formats = [
+            'd/m/y H:i:s',
+            'd/m/y H:i',
+            'd/m/y',
+            'd/m/Y H:i:s',
+            'd/m/Y H:i',
+            'd/m/Y',
+            'd-m-y',
+            'd-m-Y',
+            'Y-m-d H:i:s',
+            'Y-m-d',
+        ];
+
+        foreach ($formats as $format) {
+            try {
+                $dt = \Carbon\Carbon::createFromFormat($format, $str);
+                if ($dt !== false) {
+                    return $dt->format('Y-m-d H:i:s');
+                }
+            } catch (\Throwable $e) {
+                // Lanjut ke format berikutnya
+            }
+        }
+
+        $timestamp = strtotime($str);
+        if ($timestamp !== false) {
+            return date('Y-m-d H:i:s', $timestamp);
+        }
+
+        return null;
     }
 }
